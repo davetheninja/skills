@@ -5,19 +5,19 @@ Skills for coding agents. Each one is a folder in `skills/`, with a `SKILL.md` t
 | Skill | Use it to |
 | --- | --- |
 | [diataxis-docs](skills/diataxis-docs/SKILL.md) | Write, review or reorganise a repo's documentation to the [Diátaxis](https://diataxis.fr/) standard |
-| [repo-lint](skills/repo-lint/SKILL.md) | Set up a repo's contributing guide, agent rules, README and pull request template to one house standard |
+| [repo-lint](skills/repo-lint/SKILL.md) | Bring a repo's `AGENTS.md`, `ARCHITECTURE.md`, `README.md` and `CONTRIBUTING.md` to one house standard |
 
 ## Install a skill
 
-For Claude Code, copy the skill's folder into `~/.claude/skills/`:
+For Claude Code, copy the skill's folder into `~/.claude/skills/`. `repo-lint` uses `diataxis-docs`, so install both:
 
 ```sh
 git clone https://github.com/davetheninja/skills.git
 mkdir -p ~/.claude/skills
-cp -r skills/skills/diataxis-docs ~/.claude/skills/
+cp -r skills/skills/diataxis-docs skills/skills/repo-lint ~/.claude/skills/
 ```
 
-To use it in one repo only, copy it into that repo's `.claude/skills/` instead.
+To use it in one repo only, copy them into that repo's `.claude/skills/` instead.
 
 ## Licence
 

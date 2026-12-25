@@ -1,6 +1,10 @@
 # Instructions for agents
 
-<One or two sentences: what the project is, its language and its architecture.>
+<One or two sentences: what the project is and its language.>
+
+## Architecture
+
+Read [ARCHITECTURE.md](ARCHITECTURE.md) before you change code, and keep to its rules. If your change makes it wrong, update it in the same PR.
 
 ## Comments are strictly forbidden
 
@@ -20,11 +24,15 @@ When code seems to need a comment:
 
 <Which command enforces this, and in which languages.>
 
-## <Architecture or workflow rules this repo has>
+## <Workflow rules this repo has>
 
 ## Tooling
 
 Use <package manager or task runner> for everything. <What not to use.>
+
+## Documentation
+
+Documentation must follow [Diátaxis](CONTRIBUTING.md#documentation). Use the `diataxis-docs` skill before you write or change any.
 
 ## Secrets
 

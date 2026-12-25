@@ -1,0 +1,9 @@
+id: no-comments-bash
+language: Bash
+severity: error
+message: Comments are forbidden in this repository.
+note: Use a clearer name, a test or a document in docs instead.
+rule:
+  kind: comment
+  not:
+    regex: "^#!"

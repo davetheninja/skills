@@ -1,0 +1,8 @@
+id: no-comments-yaml
+valid:
+  - "name: value"
+  - "color: '#fff'"
+  - "url: https://example.com/#top"
+invalid:
+  - "# line"
+  - "name: value # trailing"

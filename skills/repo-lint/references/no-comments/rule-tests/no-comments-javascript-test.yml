@@ -1,0 +1,15 @@
+id: no-comments-javascript
+valid:
+  - "const url = \"https://example.com\";"
+  - "const text = \"/* not a comment */\";"
+  - const pattern = /\/\//;
+  - "const text = `// ${value}`;"
+invalid:
+  - "// line"
+  - "const a = 1; // trailing"
+  - /* block */
+  - /** documentation */
+  - "// @ts-ignore\nrun();"
+  - "// eslint-disable-next-line\nrun();"
+  - "function run() {\n  // inside\n}"
+  - "const view = <p>{/* inside markup */}</p>;"

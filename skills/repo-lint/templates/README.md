@@ -27,9 +27,7 @@ flowchart LR
 
 Solid lines work today. Dotted lines are planned.
 
-| Part | Job |
-| --- | --- |
-| `<folder>` | <What it does> |
+[ARCHITECTURE.md](ARCHITECTURE.md) describes each part and the rules between them.
 
 ## What's built
 

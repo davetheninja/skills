@@ -1,6 +1,14 @@
 # Contributing to <project>
 
-<How work is planned and done here, if the repo has a workflow. Otherwise go straight to the etiquette.>
+<How work is planned and done here, if the repo has a workflow. Otherwise delete this.>
+
+## Documentation
+
+All documentation must follow [Diátaxis](https://diataxis.fr/). Each page serves one need: a tutorial, a how-to guide, reference or explanation.
+
+The [diataxis-docs skill](https://github.com/davetheninja/skills/blob/main/skills/diataxis-docs/SKILL.md) has the instructions, with a template and an example for each type. People can read it as a guide, and coding agents must use it.
+
+Update the documentation in the same PR as the change it describes. That includes [ARCHITECTURE.md](ARCHITECTURE.md) when the parts, or the rules between them, change.
 
 ## Pull request etiquette
 

@@ -44,7 +44,7 @@ docs/explanation/    named by topic: masking.md
 - **Put new pages in these folders, even if older pages sit loose in `docs/`.** Move an older page only when it is part of the job. The exception is a repo with a docs site, or folders that already sort pages by another scheme: keep that layout and apply the types within it.
 - **The README is a landing page, not a fifth type.** It says what the project is and who it is for, offers one quick way to try it, and introduces the docs, saying what each link is for. Short mixed content is fine there. Move a section to `docs/` once it grows past what a newcomer needs.
 - **Group doc links by type** in the README, or in `docs/README.md` when there are more than about seven. When you add a page, you may regroup the existing links. Leave the rest of the README alone.
-- **Leave conventional files where tools expect them**: `CONTRIBUTING.md`, `AGENTS.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE`. Keep their usual form, and apply the types to long sections inside them.
+- **Leave conventional files where tools expect them**: `ARCHITECTURE.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE`. Keep their usual form, and apply the types to long sections inside them.
 - **For very different audiences**, such as users and contributors, split by audience where it helps the reader, and keep the types distinct inside each.
 
 A repo's own instructions and writing style win over these conventions.
