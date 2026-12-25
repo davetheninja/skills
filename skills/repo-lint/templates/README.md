@@ -42,6 +42,6 @@ Solid lines work today. Dotted lines are planned.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request, and [AGENTS.md](AGENTS.md) for the code rules. <The command that runs every check.>
 
-## Licence
+## <Licence>
 
 <Licence, linked. Delete this section if there is no licence file.>

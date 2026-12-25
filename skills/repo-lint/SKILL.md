@@ -5,7 +5,7 @@ description: Bring a repo's AGENTS.md, ARCHITECTURE.md, README.md and CONTRIBUTI
 
 # Repo lint
 
-Every repo has these four files at its root. They are what a person or an agent reads first. This skill gives them the same rules and layout everywhere, filled in with each repo's own facts.
+Every repo has these four files at its root. They are what a person or an agent reads first. This skill gives them the same rules and layout everywhere, filled in with each repo's own facts. Run it again whenever the standard changes, to bring a repo back in line.
 
 | File | Reader | Holds | Start from |
 | --- | --- | --- | --- |
@@ -16,11 +16,13 @@ Every repo has these four files at its root. They are what a person or an agent 
 
 `CONTRIBUTING.md` also needs `.github/pull_request_template.md`, from this [template](templates/pull_request_template.md).
 
+`<Placeholders>` in a template are the repo's own facts. The rest is the standard, and must be the same word for word in every repo. Put a repo's own points on their own lines, so that the standard can change without touching them.
+
 Do all four unless you were asked for particular ones. Each fact has one home: the others link to it.
 
 ## House rules
 
-Every repo gets these. Keep their wording close to the templates, so that they read the same everywhere:
+Every repo gets these, in the templates' words:
 
 - **No comments in code**, tests, scripts or config. The templates say what to do instead, and [the comment check](references/no-comments.md) enforces it.
 - **Documentation follows Diátaxis.** `CONTRIBUTING.md` says so, and the [diataxis-docs](../diataxis-docs/SKILL.md) skill has the instructions.
@@ -33,7 +35,29 @@ Every repo gets these. Keep their wording close to the templates, so that they r
 
 If the repo already has a rule that contradicts one of these, stop and ask the person which wins. A rule the repo has and this list doesn't is kept.
 
-## How to work
+## Check a repo
+
+[check.py](scripts/check.py) needs only Python 3 and git. It changes nothing, and takes one repo or several:
+
+```sh
+python3 scripts/check.py ~/dev/*/
+```
+
+It lists missing files, standard lines that a file lacks, a `CLAUDE.md` with rules of its own, and languages with no comment rule. It exits with 1 if anything needs fixing. It cannot tell whether the repo's own facts are right, or see text that was removed from the standard.
+
+## Sync a repo that already uses the standard
+
+1. Get the newest skill: pull the skills repo, and copy the skill again if it is installed as a copy.
+2. Run the check on every repo the person named. If they said "all", list the repos you found and confirm which are theirs to change.
+3. For each repo that fails, add what is missing where the template has it, and fill in any new placeholder from the repo. If a line was reworded, replace the old one.
+4. If the standard lost a line, read the skill's git history and remove that line too.
+5. Leave everything else alone, and open one PR for each repo.
+
+## Change the standard
+
+Change it here first, never in one repo: a rule or section in the [templates](templates), or a comment rule in [references](references/no-comments). Then sync the repos.
+
+## Bring in a repo for the first time
 
 1. **Read the repo first**: the existing versions of these files, `CLAUDE.md`, the docs folder, the CI workflow, the task runner, linter settings, git hooks, and recent PR titles.
 2. **Collect the facts** that the templates' `<placeholders>` need. Take commands from the task runner and CI, not from memory.
@@ -41,7 +65,7 @@ If the repo already has a rule that contradicts one of these, stop and ask the p
 4. **Keep what is there.** Every fact and rule in the old files must end up somewhere: in one of these files, or in `docs/` with a link. Correct what the code contradicts.
 5. **Keep one copy of the agent rules.** If the repo has a `CLAUDE.md`, move its content into `AGENTS.md` and leave `CLAUDE.md` with only the line `@AGENTS.md`, which imports it. If Claude Code is used and there is no `CLAUDE.md`, add one with that line.
 6. **Remove existing comments and add the comment check**, as its [reference page](references/no-comments.md) describes.
-7. **Run the checks below**, then open a PR that follows the new etiquette.
+7. **Run `check.py` and the checks below**, then open a PR that follows the new etiquette.
 
 When you copy the standard from another repo, copy the rules and layout only. Leave out its product names, commands, private details and tools. Apart from the comment check, don't add a tool, such as a secret scanner, unless you were asked. Mention it as a possible follow-up.
 
@@ -63,6 +87,7 @@ Keep it a landing page. Move a section to `docs/` once it is more than a newcome
 
 ## Check before you finish
 
+- [ ] `check.py` says the repo is up to standard, or your reply explains each line that is left.
 - [ ] No `<placeholder>` is left, and no name from the source repo or the templates.
 - [ ] Every command exists and you ran it, or your reply says you didn't.
 - [ ] A rule is called enforced only where a check enforces it. Look at what the check covers.
