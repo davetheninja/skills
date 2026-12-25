@@ -1,0 +1,9 @@
+id: no-comments-go
+valid:
+  - "//go:build linux\n\npackage main"
+  - "package main\n\nvar url = \"https://example.com\""
+invalid:
+  - "// line\npackage main"
+  - "package main\n\nvar a = 1 // trailing"
+  - "package main\n\n/* block */"
+  - "package main\n\n//nolint:all\nvar a = 1"
