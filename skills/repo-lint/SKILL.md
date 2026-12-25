@@ -1,9 +1,9 @@
 ---
-name: repo-front-door
+name: repo-lint
 description: Set up or update a repo's CONTRIBUTING.md, AGENTS.md, README.md and pull request template to one house standard. Use when adding any of these files, bringing a repo in line with another one, or writing down PR etiquette or rules for coding agents.
 ---
 
-# A repo's front door
+# Repo lint
 
 These files are what a person or an agent reads first. This skill gives every repo the same rules and layout, filled in with that repo's own facts.
 

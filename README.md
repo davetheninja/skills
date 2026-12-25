@@ -5,7 +5,7 @@ Skills for coding agents. Each one is a folder in `skills/`, with a `SKILL.md` t
 | Skill | Use it to |
 | --- | --- |
 | [diataxis-docs](skills/diataxis-docs/SKILL.md) | Write, review or reorganise a repo's documentation to the [Diátaxis](https://diataxis.fr/) standard |
-| [repo-front-door](skills/repo-front-door/SKILL.md) | Set up a repo's contributing guide, agent rules, README and pull request template to one house standard |
+| [repo-lint](skills/repo-lint/SKILL.md) | Set up a repo's contributing guide, agent rules, README and pull request template to one house standard |
 
 ## Install a skill
 
