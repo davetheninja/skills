@@ -1,0 +1,9 @@
+id: no-comments-go
+language: Go
+severity: error
+message: Comments are forbidden in this repository.
+note: Use a clearer name, a test or a document in docs instead.
+rule:
+  kind: comment
+  not:
+    regex: "^//go:(build|generate|embed)"

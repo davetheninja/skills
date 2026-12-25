@@ -1,0 +1,6 @@
+id: no-comments-python
+valid:
+  - "text = '# text'"
+invalid:
+  - "# line"
+  - "run()  # trailing"

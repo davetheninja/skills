@@ -1,11 +1,11 @@
 # The comment check
 
-[no-comments](no-comments) holds [ast-grep](https://ast-grep.github.io) rules that reject every comment, each with a test. They cover Bash, CSS, HTML, JavaScript, TypeScript, TSX and YAML.
+[no-comments](no-comments) holds [ast-grep](https://ast-grep.github.io) rules that reject every comment, each with a test. They cover Bash, CSS, Go, HTML, JavaScript, Python, TypeScript, TSX and YAML.
 
 ## Add it to a repo
 
 1. Copy `sgconfig.yml`, and the rules and tests for the languages the repo uses. If the repo already has an `sgconfig.yml`, put the files in the folders it names.
-2. For a language with no rule here, copy the closest rule and its test, then change the `id` and `language`. Allow only directives the language cannot work without, such as `//go:build` in Go.
+2. For a language with no rule here, copy the closest rule and its test, then change the `id` and `language`. Allow only directives the language cannot work without, as the Go rule does for `//go:build`.
 3. Add `ignores` to a rule for generated and vendored files.
 4. Pin ast-grep the way the repo pins its other tools.
 5. Run these from a `just` recipe that CI calls too:
@@ -19,7 +19,7 @@
 
    ```sh
    git grep -nIF --untracked 'ast-grep-ignore' -- ':!*.md'
-   git grep -nIE --untracked '^[[:space:]]*#([^!]|$)' -- '*justfile' '*Containerfile' '*Dockerfile' '*.env.example' '*.gitignore'
+   git grep -nIE --untracked '^[[:space:]]*#([^!]|$)' -- '*justfile' '*Containerfile' '*Dockerfile' '*.env.example' '*.gitignore' '*.toml'
    ```
 
    In a script, write the first pattern in two parts, or the script finds itself.

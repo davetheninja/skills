@@ -15,10 +15,12 @@ TEMPLATES = {
 LANGUAGES = {
     ".sh": "bash",
     ".css": "css",
+    ".go": "go",
     ".html": "html",
     ".js": "javascript",
     ".jsx": "javascript",
     ".mjs": "javascript",
+    ".py": "python",
     ".ts": "typescript",
     ".tsx": "tsx",
     ".yml": "yaml",
