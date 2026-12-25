@@ -1,0 +1,8 @@
+id: no-comments-bash
+valid:
+  - "#!/bin/sh"
+  - "echo '# text'"
+  - "echo ${#name}"
+invalid:
+  - "# line"
+  - "echo hi # trailing"

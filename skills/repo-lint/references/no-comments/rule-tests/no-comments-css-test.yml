@@ -1,0 +1,7 @@
+id: no-comments-css
+valid:
+  - "a { color: #fff; }"
+  - "a::before { content: '/* text */'; }"
+invalid:
+  - "/* block */"
+  - "a { color: red; /* trailing */ }"

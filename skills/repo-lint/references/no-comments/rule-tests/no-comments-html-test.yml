@@ -1,0 +1,7 @@
+id: no-comments-html
+valid:
+  - "<p>text</p>"
+  - "<a href='#top'>top</a>"
+invalid:
+  - "<!-- line -->"
+  - "<p>text <!-- trailing --></p>"

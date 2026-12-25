@@ -27,9 +27,7 @@ flowchart LR
 
 Solid lines work today. Dotted lines are planned.
 
-| Part | Job |
-| --- | --- |
-| `<folder>` | <What it does> |
+[ARCHITECTURE.md](ARCHITECTURE.md) describes each part and the rules between them.
 
 ## What's built
 
@@ -44,6 +42,6 @@ Solid lines work today. Dotted lines are planned.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request, and [AGENTS.md](AGENTS.md) for the code rules. <The command that runs every check.>
 
-## Licence
+## <Licence>
 
 <Licence, linked. Delete this section if there is no licence file.>

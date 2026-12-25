@@ -1,12 +1,16 @@
 # Instructions for agents
 
-<One or two sentences: what the project is, its language and its architecture.>
+<One or two sentences: what the project is and its language.>
+
+## Architecture
+
+Read [ARCHITECTURE.md](ARCHITECTURE.md) before you change code, and keep to its rules. If your change makes it wrong, update it in the same PR.
 
 ## Comments are strictly forbidden
 
 Never write a comment in this repository's codebase.
 
-- This covers all code, tests, scripts and config files, including YAML and shell.
+- This covers all code, tests, scripts and config files, including YAML, shell and the `justfile`.
 - It covers every form: line, block, documentation and trailing comments, `TODO` notes, commented-out code, and directives that silence a linter or type checker.
 - The first line of a script that names its interpreter, such as `#!/bin/sh`, is not a comment.
 - <Directives the language cannot work without, and generated or vendored files that are exempt.>
@@ -20,11 +24,19 @@ When code seems to need a comment:
 
 <Which command enforces this, and in which languages.>
 
-## <Architecture or workflow rules this repo has>
+## <Workflow rules this repo has>
 
 ## Tooling
 
-Use <package manager or task runner> for everything. <What not to use.>
+Run everything through [just](https://just.systems). `just --list` shows the recipes. Put new commands in the `justfile`, and have CI and git hooks call the same recipes.
+
+Do not add another task runner. If a tool needs scripts of its own, such as those in `package.json`, call them from a recipe.
+
+<How to install the tools, and which package manager to use.>
+
+## Documentation
+
+Documentation must follow [Diátaxis](CONTRIBUTING.md#documentation). Use the `diataxis-docs` skill before you write or change any.
 
 ## Secrets
 
@@ -33,7 +45,7 @@ Never commit a secret, even in a test. <The scanner that checks this, if there i
 ## Before you commit
 
 ```sh
-<every check CI runs>
+just <the recipe that runs every check>
 ```
 
 <Extra checks for particular folders, such as looking at the page after a UI change.>
