@@ -8,7 +8,7 @@
 2. For a language with no rule here, copy the closest rule and its test, then change the `id` and `language`. Allow only directives the language cannot work without, such as `//go:build` in Go.
 3. Add `ignores` to a rule for generated and vendored files.
 4. Pin ast-grep the way the repo pins its other tools.
-5. Run these from the task runner's lint command, so that CI runs them too:
+5. Run these from a `just` recipe that CI calls too:
 
    ```sh
    ast-grep scan --no-ignore hidden
@@ -19,7 +19,7 @@
 
    ```sh
    git grep -nIF --untracked 'ast-grep-ignore' -- ':!*.md'
-   git grep -nIE --untracked '^[[:space:]]*#' -- '*Containerfile' '*Dockerfile' '*.env.example' '*.gitignore'
+   git grep -nIE --untracked '^[[:space:]]*#([^!]|$)' -- '*justfile' '*Containerfile' '*Dockerfile' '*.env.example' '*.gitignore'
    ```
 
    In a script, write the first pattern in two parts, or the script finds itself.

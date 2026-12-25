@@ -25,6 +25,7 @@ class Problems(unittest.TestCase):
         for name, template in TEMPLATES.items():
             (self.repo / name).parent.mkdir(exist_ok=True)
             (self.repo / name).write_text((SKILL / "templates" / template).read_text())
+        (self.repo / "justfile").write_text("lint:\n    ast-grep scan\n")
         (self.repo / "run.sh").write_text("echo hi\n")
         (self.repo / "bash.yml").write_text((SKILL / "references/no-comments/rules/no-comments-bash.yml").read_text())
         (self.repo / "yaml.yml").write_text((SKILL / "references/no-comments/rules/no-comments-yaml.yml").read_text())
@@ -44,6 +45,16 @@ class Problems(unittest.TestCase):
         self.assertEqual(
             list(problems(self.repo)),
             ["ARCHITECTURE.md is missing", "CLAUDE.md holds more than @AGENTS.md", "no comment rule for bash"],
+        )
+
+    def test_other_task_runners_are_reported_unless_vendored(self):
+        (self.repo / "justfile").unlink()
+        (self.repo / "Taskfile.yml").write_text("version: '3'\n")
+        (self.repo / "vendor").mkdir()
+        (self.repo / "vendor/Makefile").write_text("all:\n")
+        self.track()
+        self.assertEqual(
+            list(problems(self.repo)), ["justfile is missing", "Taskfile.yml should move to the justfile"]
         )
 
 

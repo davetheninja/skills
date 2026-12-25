@@ -25,6 +25,7 @@ Do all four unless you were asked for particular ones. Each fact has one home: t
 Every repo gets these, in the templates' words:
 
 - **No comments in code**, tests, scripts or config. The templates say what to do instead, and [the comment check](references/no-comments.md) enforces it.
+- **just is the task runner.** Every repo has a `justfile`, and [no other runner](references/just.md).
 - **Documentation follows Diátaxis.** `CONTRIBUTING.md` says so, and the [diataxis-docs](../diataxis-docs/SKILL.md) skill has the instructions.
 - **Agents read `ARCHITECTURE.md`** before they change code, and update it when a change makes it wrong. `AGENTS.md` says so.
 - **Conventional Commits** for PR titles and commit messages.
@@ -43,7 +44,7 @@ If the repo already has a rule that contradicts one of these, stop and ask the p
 python3 scripts/check.py ~/dev/*/
 ```
 
-It lists missing files, standard lines that a file lacks, a `CLAUDE.md` with rules of its own, and languages with no comment rule. It exits with 1 if anything needs fixing. It cannot tell whether the repo's own facts are right, or see text that was removed from the standard.
+It lists missing files, standard lines that a file lacks, a `CLAUDE.md` with rules of its own, languages with no comment rule, a missing `justfile`, and any other task runner. It exits with 1 if anything needs fixing. It cannot tell whether the repo's own facts are right, or see text that was removed from the standard.
 
 ## Sync a repo that already uses the standard
 
@@ -55,7 +56,7 @@ It lists missing files, standard lines that a file lacks, a `CLAUDE.md` with rul
 
 ## Change the standard
 
-Change it here first, never in one repo: a rule or section in the [templates](templates), or a comment rule in [references](references/no-comments). Then sync the repos.
+Change it here first, never in one repo: a rule or section in the [templates](templates), a comment rule in [references](references/no-comments), or a check in [check.py](scripts/check.py). Then sync the repos.
 
 ## Bring in a repo for the first time
 
@@ -65,7 +66,8 @@ Change it here first, never in one repo: a rule or section in the [templates](te
 4. **Keep what is there.** Every fact and rule in the old files must end up somewhere: in one of these files, or in `docs/` with a link. Correct what the code contradicts.
 5. **Keep one copy of the agent rules.** If the repo has a `CLAUDE.md`, move its content into `AGENTS.md` and leave `CLAUDE.md` with only the line `@AGENTS.md`, which imports it. If Claude Code is used and there is no `CLAUDE.md`, add one with that line.
 6. **Remove existing comments and add the comment check**, as its [reference page](references/no-comments.md) describes.
-7. **Run `check.py` and the checks below**, then open a PR that follows the new etiquette.
+7. **Move other task runners to just**, as its [reference page](references/just.md) describes. If the repo has more than a few tasks, do this in its own PR.
+8. **Run `check.py` and the checks below**, then open a PR that follows the new etiquette.
 
 When you copy the standard from another repo, copy the rules and layout only. Leave out its product names, commands, private details and tools. Apart from the comment check, don't add a tool, such as a secret scanner, unless you were asked. Mention it as a possible follow-up.
 

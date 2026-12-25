@@ -24,6 +24,8 @@ LANGUAGES = {
     ".yml": "yaml",
     ".yaml": "yaml",
 }
+OTHER_RUNNERS = re.compile(r"(taskfile(\.dist)?\.ya?ml|(gnu)?makefile)", re.IGNORECASE)
+VENDORED = {"vendor", "third_party", "node_modules"}
 PLACEHOLDER = re.compile(r"<[^>]+>")
 LINK_TARGET = re.compile(r"\]\([^)]*\)")
 
@@ -68,6 +70,14 @@ def unchecked_languages(repo):
     return sorted(used - checked)
 
 
+def runner_problems(repo):
+    if not any((repo / name).is_file() for name in ("justfile", "Justfile", ".justfile")):
+        yield "justfile is missing"
+    for file in tracked_files(repo):
+        if OTHER_RUNNERS.fullmatch(file.name) and not VENDORED.intersection(file.parts):
+            yield f"{file} should move to the justfile"
+
+
 def problems(repo):
     if not (repo / ".git").exists():
         yield "not a git repo"
@@ -82,6 +92,7 @@ def problems(repo):
     claude = repo / "CLAUDE.md"
     if claude.is_file() and claude.read_text().strip() != "@AGENTS.md":
         yield "CLAUDE.md holds more than @AGENTS.md"
+    yield from runner_problems(repo)
     for language in unchecked_languages(repo):
         yield f"no comment rule for {language}"
 
