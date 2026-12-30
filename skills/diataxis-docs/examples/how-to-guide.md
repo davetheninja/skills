@@ -16,7 +16,7 @@ This guide shows you how to save a folder on a schedule with cron. You need `sna
    0 2 * * * snapdir save ~/projects --quiet
    ```
 
-   If cron can't find `snapdir`, use the full path that `which snapdir` prints.
+   If cron cannot find `snapdir`, use the full path that `which snapdir` prints.
 
 3. If disk space is tight, add `--keep 14` to delete all but the newest 14 snapshots.
 

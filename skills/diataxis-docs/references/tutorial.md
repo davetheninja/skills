@@ -19,14 +19,14 @@ A tutorial is a lesson. The reader learns by doing, and the author is responsibl
 - "First, do x. Now, do y."
 - "The output should look something like this:"
 - "Notice that…"
-- "You have built…"
+- "You built…"
 
 ## Template
 
 ```markdown
 # <Do something small and real>
 
-In this tutorial, we will <build or do something the reader can picture>.
+In this tutorial, you <build or do something the reader can picture>.
 
 You need <the few things to have first>.
 
@@ -40,9 +40,9 @@ Notice that <the thing worth seeing>.
 
 …
 
-## What you have done
+## What you did
 
-You have <what they achieved>. Next, <one or two links>.
+You <what they achieved, in the past tense>. Next, <one or two links>.
 ```
 
 ## Common mistakes

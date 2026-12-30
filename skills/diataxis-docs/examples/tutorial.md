@@ -2,7 +2,7 @@
 
 # Save and restore your first snapshot
 
-In this tutorial, we will save a copy of a folder, break a file in it, and get the file back.
+In this tutorial you save a copy of a folder, break a file in it, and get the file back.
 
 You need `snapdir` 2.0 installed.
 
@@ -25,7 +25,7 @@ The output should look something like this:
 Saved snapshot 1 (1 file)
 ```
 
-Notice the number. Every snapshot gets one, and we will use it to go back.
+Notice the number. Every snapshot gets one. You use that number to bring the file back.
 
 ## Break the file
 
@@ -47,6 +47,6 @@ cat notes.txt
 Plant the beans
 ```
 
-## What you have done
+## What you did
 
-You have saved a folder, damaged it and recovered it. Next, [schedule snapshots](how-to-guide.md) of a folder you care about, or read [why snapshots are never edited](explanation.md).
+You saved a folder, damaged it and recovered it. Next, [schedule snapshots](how-to-guide.md) of a folder you care about, or read [why snapshots are never edited](explanation.md).

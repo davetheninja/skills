@@ -2,17 +2,17 @@
 
 # Why snapshots are never edited
 
-Once `snapdir` has saved a snapshot, nothing changes it. You can delete one, but you can't add a forgotten file to it. People ask for that often, so this page sets out the reasons.
+After `snapdir` saves a snapshot, nothing changes it. You can delete one, but you cannot add a forgotten file to it. People ask for that often, so this page sets out the reasons.
 
 ## A snapshot is only useful if you can trust it
 
-You reach for a snapshot when something has gone wrong. At that point you need to know that it holds what the folder held at that moment. If snapshots could be edited, you would first have to find out whether this one had been.
+You need a snapshot when something goes wrong. At that point you need to know that it holds what the folder held at that moment. If a snapshot could be edited, you would first have to check whether it was edited.
 
 It is the same reason accountants correct a ledger with a new entry instead of rubbing out an old one.
 
 ## What it costs
 
-Saving again after a small mistake leaves two nearly identical snapshots. Files that haven't changed are stored once, so the second one takes little space, but the list does get longer.
+Saving again after a small mistake leaves two nearly identical snapshots. The tool stores unchanged files once, so the second snapshot takes little space, but the list gets longer.
 
 ## The alternative we rejected
 
