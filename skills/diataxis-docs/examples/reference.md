@@ -19,7 +19,7 @@ Saves a snapshot of the folder and prints its number.
 
 ## `snapdir restore <number> [<folder>]`
 
-Replaces the folder's files with those in the snapshot. Files created since the snapshot are left in place.
+Replaces the files in the folder with those in the snapshot. The restore leaves files created after the snapshot in place.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Replaces the folder's files with those in the snapshot. Files created since the 
 
 ## `snapdir list [<folder>]`
 
-Lists the folder's snapshots, newest first. It has no options.
+Lists the snapshots of the folder, newest first. It has no options.
 
 **Exit codes:** `0` listed, `1` folder not found.
 

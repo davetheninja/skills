@@ -1,11 +1,11 @@
 ---
 name: diataxis-docs
-description: Write, review or reorganise a repo's documentation to the Diátaxis standard. Use for any work on a README, docs folder, tutorial, how-to guide, reference or explanation, even if Diátaxis isn't named.
+description: Write, review or reorganise a repo's documentation to the Diátaxis standard, written in Simplified Technical English. Use for any work on a README, docs folder, tutorial, how-to guide, reference or explanation, even if Diátaxis isn't named.
 ---
 
 # Diátaxis documentation
 
-Every documentation page serves one reader need. Diátaxis (https://diataxis.fr/) names four, and most documentation problems come from mixing them. Use this skill to write new pages, check existing ones and sort out mixed ones.
+Every documentation page serves one reader need. Diátaxis (https://diataxis.fr/) names four, and most documentation problems come from mixing them. Use this skill to write new pages, check existing ones and sort out mixed ones. Diátaxis fixes the structure. The prose follows Simplified Technical English (ASD-STE100, https://www.asd-ste100.org/), for every type.
 
 ## Pick the type
 
@@ -28,6 +28,21 @@ Judge by the reader's need, not by the title or the difficulty. The types that g
 - **Tutorial or how-to guide?** Basic versus advanced is the wrong test. A tutorial is a lesson on a safe, managed path, where the author is responsible for the reader's success. A how-to guide helps someone who is already competent do a real task, where conditions vary and the reader is responsible. A page that only installs and configures the product is normally a how-to guide.
 - **Reference or explanation?** Would someone open it in the middle of a task, or read it after stepping away to think? Tables and lists of options are reference. Reasons, history and trade-offs are explanation.
 
+## Write in Simplified Technical English
+
+Every page this skill writes or fixes uses Simplified Technical English (STE), the controlled-English standard for technical documentation. It applies to all four types. Full rules: [simplified technical english](references/simplified-technical-english.md).
+
+The rules that catch most existing prose:
+
+- One idea per sentence, about 20 words at most.
+- Active voice. Name the actor: "cron runs the job", not "the job is run".
+- Present tense. Steps use the imperative: "Open the file", not "You should open the file".
+- No contractions: "does not", not "doesn't".
+- One term per concept, forever. Pick "folder" and never switch to "directory".
+- Plain verbs with one meaning. Avoid "draw", "put", "execute", "utilize".
+- No idioms, jokes or rhetorical questions.
+- Keep articles ("a", "the"). Avoid noun strings longer than three nouns.
+
 ## Layout for a repo
 
 Diátaxis sets no folder names. These are our conventions, so that every repo looks familiar:
@@ -47,7 +62,7 @@ docs/explanation/    named by topic: masking.md
 - **Leave conventional files where tools expect them**: `ARCHITECTURE.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE`. Keep their usual form, and apply the types to long sections inside them.
 - **For very different audiences**, such as users and contributors, split by audience where it helps the reader, and keep the types distinct inside each.
 
-A repo's own instructions and writing style win over these conventions.
+These are layout conventions, so a repo's own instructions win over them. STE is different: it is the default for every repo. Only a repo's explicit style guide replaces it.
 
 ## How to work
 
@@ -75,7 +90,7 @@ Read every page in scope and compare its claims with the code: commands, options
 **Checked:** what you ran or compared with the code, and what you couldn't.
 ```
 
-Quote the sentence or name the section at fault. A stray clause that helps the reader isn't worth reporting. Not every project needs all four types, so an absent type is a gap only when a real need goes unmet.
+Quote the sentence or name the section at fault. A stray clause that helps the reader isn't worth reporting. Not every project needs all four types, so an absent type is a gap only when a real need goes unmet. STE faults are reportable too: quote the sentence and give the shortest compliant rewrite.
 
 ### Reorganise existing documentation
 
@@ -95,5 +110,6 @@ Work in small steps that each leave the docs better and complete. Don't plan a g
 - [ ] You ran the commands and checked the facts against the code. Your reply lists what you couldn't check.
 - [ ] Every link and heading anchor works, and every page can be reached from the README.
 - [ ] There are no empty sections or placeholders.
+- [ ] The prose follows Simplified Technical English: short active sentences, no contractions, one term per concept.
 
 Diátaxis keeps types apart, but it can't make content accurate, complete or consistent. Those still need checking. If a rule makes a page worse for its reader, favour the reader and say why.
